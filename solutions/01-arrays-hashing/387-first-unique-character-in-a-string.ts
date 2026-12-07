@@ -25,8 +25,14 @@ import { check, report } from "../ds/test-utils";
 
 // ===== LỜI GIẢI (khi nộp LeetCode chỉ cần copy phần hàm bên dưới) =====
 function firstUniqChar(s: string): number {
-  // TODO
-  throw new Error("TODO");
+  const map = new Map<string,number>();
+  for (const c of s) {
+    map.set(c, (map.get(c) ?? 0) + 1);
+  }
+  for (let i = 0; i<s.length; i++) {
+    if (map.get(s[i]) === 1) return i;
+  }
+  return -1;
 }
 
 // ===== TEST (chạy: npx tsx solutions/01-arrays-hashing/387-first-unique-character-in-a-string.ts) =====

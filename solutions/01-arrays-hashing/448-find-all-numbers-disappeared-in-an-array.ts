@@ -27,9 +27,31 @@ import { check, report } from "../ds/test-utils";
 
 // ===== LỜI GIẢI (khi nộp LeetCode chỉ cần copy phần hàm bên dưới) =====
 function findDisappearedNumbers(nums: number[]): number[] {
-  // TODO
-  throw new Error("TODO");
+  const set = new Set<number>(nums);
+  const result: number[] = [];
+  for (let i = 1; i <= nums.length; i++) {
+    if (!set.has(i)) result.push(i);
+  }
+  return result;
 }
+
+// NOTE - điểm cần cải thiện:
+// - Khai báo kiểu cho result: const result: number[] = [];  (thay vì const result = [];)
+// - Follow-up: làm O(1) bộ nhớ phụ (xem cách 2 bên dưới).
+
+// Cách 2: đánh dấu bằng dấu âm ngay trên nums - Time O(n), Space O(1) (không tính mảng kết quả)
+// Lưu ý: cách này sửa trực tiếp mảng nums đầu vào.
+// function findDisappearedNumbers(nums: number[]): number[] {
+//   for (const x of nums) {
+//     const i = Math.abs(x) - 1;            // x có thể đã bị đổi dấu nên lấy trị tuyệt đối
+//     if (nums[i] > 0) nums[i] = -nums[i];  // đánh dấu "số i+1 có xuất hiện"
+//   }
+//   const result: number[] = [];
+//   for (let i = 0; i < nums.length; i++) {
+//     if (nums[i] > 0) result.push(i + 1);  // vị trí còn dương -> số i+1 bị thiếu
+//   }
+//   return result;
+// }
 
 // ===== TEST (chạy: npx tsx solutions/01-arrays-hashing/448-find-all-numbers-disappeared-in-an-array.ts) =====
 check("ví dụ 1", () => findDisappearedNumbers([4, 3, 2, 7, 8, 2, 3, 1]), [5, 6], { compare: "unordered" });

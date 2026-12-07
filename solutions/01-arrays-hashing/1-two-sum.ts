@@ -29,8 +29,14 @@ import { check, report } from "../ds/test-utils";
 
 // ===== LỜI GIẢI (khi nộp LeetCode chỉ cần copy phần hàm bên dưới) =====
 function twoSum(nums: number[], target: number): number[] {
-  // TODO
-  throw new Error("TODO");
+  const map = new Map<number,number>();
+
+  for (let i = 0; i< nums.length; i++) {
+    const remaining = target - nums[i];
+    if (map.has(remaining)) return [i, map.get(remaining)!]
+    map.set(nums[i],i);
+  }
+  return [];
 }
 
 // ===== TEST (chạy: npx tsx solutions/01-arrays-hashing/1-two-sum.ts) =====

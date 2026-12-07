@@ -25,8 +25,18 @@ import { check, report } from "../ds/test-utils";
 
 // ===== LỜI GIẢI (khi nộp LeetCode chỉ cần copy phần hàm bên dưới) =====
 function canConstruct(ransomNote: string, magazine: string): boolean {
-  // TODO
-  throw new Error("TODO");
+  const map = new Map<string, number>();
+  for (let i = 0; i < magazine.length; i++) {
+    map.set(magazine.charAt(i), (map.get(magazine.charAt(i)) ?? 0) + 1)
+  }
+  for (const c of ransomNote) {
+    const count = map.get(c) ?? 0;
+
+    if (count === 0) return false;
+
+    map.set(c, countcommit code  - 1)
+  }
+  return true;
 }
 
 // ===== TEST (chạy: npx tsx solutions/01-arrays-hashing/383-ransom-note.ts) =====

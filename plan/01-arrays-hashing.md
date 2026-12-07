@@ -29,32 +29,32 @@ for (let i = 0; i < nums.length; i++) {
 ## Ngày 2–13 - Luyện tập (2 bài/ngày, dễ → khó)
 Mỗi ngày 2 bài (khoảng 60–90 phút). Mỗi bài: tự nghĩ 25–30 phút → bí thì xem gợi ý → **tự code lại không nhìn** → ghi lại bài học. Lưu code vào `solutions/`. Nếu còn sức, làm thêm bài cùng dạng trên LeetCode.
 
-| Ngày | Xong | # | Bài | Độ khó | Thời gian | Ghi chú / bài học |
-|---|---|---|---|---|---|---|
-| Ngày 2 | [ ] | 217 | [Contains Duplicate](https://leetcode.com/problems/contains-duplicate/) | Easy | | |
-| Ngày 2 | [ ] | 169 | [Majority Element](https://leetcode.com/problems/majority-element/) | Easy | | |
-| Ngày 3 | [ ] | 242 | [Valid Anagram](https://leetcode.com/problems/valid-anagram/) | Easy | | |
-| Ngày 3 | [ ] | 448 | [Find All Numbers Disappeared in an Array](https://leetcode.com/problems/find-all-numbers-disappeared-in-an-array/) | Easy | | |
-| Ngày 4 | [ ] | 1 | [Two Sum](https://leetcode.com/problems/two-sum/) | Easy | | |
-| Ngày 4 | [ ] | 387 | [First Unique Character in a String](https://leetcode.com/problems/first-unique-character-in-a-string/) | Easy | | |
-| Ngày 5 | [ ] | 49 | [Group Anagrams](https://leetcode.com/problems/group-anagrams/) | Medium | | |
-| Ngày 5 | [ ] | 383 | [Ransom Note](https://leetcode.com/problems/ransom-note/) | Easy | | |
-| Ngày 6 | [ ] | 347 | [Top K Frequent Elements](https://leetcode.com/problems/top-k-frequent-elements/) | Medium | | |
-| Ngày 6 | [ ] | 205 | [Isomorphic Strings](https://leetcode.com/problems/isomorphic-strings/) | Easy | | |
-| Ngày 7 | [ ] | 238 | [Product of Array Except Self](https://leetcode.com/problems/product-of-array-except-self/) | Medium | | |
-| Ngày 7 | [ ] | 290 | [Word Pattern](https://leetcode.com/problems/word-pattern/) | Easy | | |
-| Ngày 8 | [ ] | 36 | [Valid Sudoku](https://leetcode.com/problems/valid-sudoku/) | Medium | | |
-| Ngày 8 | [ ] | 454 | [4Sum II](https://leetcode.com/problems/4sum-ii/) | Medium | | |
-| Ngày 9 | [ ] | 128 | [Longest Consecutive Sequence](https://leetcode.com/problems/longest-consecutive-sequence/) | Medium | | |
-| Ngày 9 | [ ] | 525 | [Contiguous Array](https://leetcode.com/problems/contiguous-array/) | Medium | | |
-| Ngày 10 | [ ] | 271 | [Encode and Decode Strings](https://leetcode.com/problems/encode-and-decode-strings/) | Medium | | |
-| Ngày 10 | [ ] | 189 | [Rotate Array](https://leetcode.com/problems/rotate-array/) | Medium | | |
-| Ngày 11 | [ ] | 560 | [Subarray Sum Equals K](https://leetcode.com/problems/subarray-sum-equals-k/) | Medium | | |
-| Ngày 11 | [ ] | 48 | [Rotate Image](https://leetcode.com/problems/rotate-image/) | Medium | | |
-| Ngày 12 | [ ] | 73 | [Set Matrix Zeroes](https://leetcode.com/problems/set-matrix-zeroes/) | Medium | | |
-| Ngày 12 | [ ] | 54 | [Spiral Matrix](https://leetcode.com/problems/spiral-matrix/) | Medium | | |
-| Ngày 13 | [ ] | 41 | [First Missing Positive](https://leetcode.com/problems/first-missing-positive/) | Hard | | |
-| Ngày 13 | [ ] | 974 | [Subarray Sums Divisible by K](https://leetcode.com/problems/subarray-sums-divisible-by-k/) | Medium | | |
+| Ngày | Xong | # | Bài | File | Độ khó | Thời gian | Ghi chú / bài học |
+|---|---|---|---|---|---|---|---|
+| Ngày 2 | [x] | 217 | [Contains Duplicate](https://leetcode.com/problems/contains-duplicate/) | [217-contains-duplicate.ts](../solutions/01-arrays-hashing/217-contains-duplicate.ts) | Easy | | Map/Set tra cứu O(1), gặp lại thì return true. Time O(n), Space O(n) |
+| Ngày 2 | [x] | 169 | [Majority Element](https://leetcode.com/problems/majority-element/) | [169-majority-element.ts](../solutions/01-arrays-hashing/169-majority-element.ts) | Easy | | Đếm tần suất bằng Map, O(n)/O(n). Cách 2: Boyer-Moore voting O(1) bộ nhớ |
+| Ngày 3 | [x] | 242 | [Valid Anagram](https://leetcode.com/problems/valid-anagram/) | [242-valid-anagram.ts](../solutions/01-arrays-hashing/242-valid-anagram.ts) | Easy | | Đếm ký tự s rồi trừ theo t. Cần cải thiện: check độ dài trước, thoát sớm khi đếm âm, follow-up Unicode dùng `for...of` |
+| Ngày 3 | [x] | 448 | [Find All Numbers Disappeared in an Array](https://leetcode.com/problems/find-all-numbers-disappeared-in-an-array/) | [448-find-all-numbers-disappeared-in-an-array.ts](../solutions/01-arrays-hashing/448-find-all-numbers-disappeared-in-an-array.ts) | Easy | | Set rồi duyệt 1..n, O(n)/O(n). Follow-up O(1): đánh dấu âm tại index trên chính `nums` |
+| Ngày 4 | [x] | 1 | [Two Sum](https://leetcode.com/problems/two-sum/) | [1-two-sum.ts](../solutions/01-arrays-hashing/1-two-sum.ts) | Easy | | Map số -> index; kiểm tra số bù `target - x` TRƯỚC rồi mới `set`. Time O(n), Space O(n). `map.has` không thu hẹp kiểu của `map.get` nên cần `!` hoặc gán biến rồi check `!== undefined` |
+| Ngày 4 | [ ] | 387 | [First Unique Character in a String](https://leetcode.com/problems/first-unique-character-in-a-string/) | [387-first-unique-character-in-a-string.ts](../solutions/01-arrays-hashing/387-first-unique-character-in-a-string.ts) | Easy | | |
+| Ngày 5 | [ ] | 49 | [Group Anagrams](https://leetcode.com/problems/group-anagrams/) | [49-group-anagrams.ts](../solutions/01-arrays-hashing/49-group-anagrams.ts) | Medium | | |
+| Ngày 5 | [ ] | 383 | [Ransom Note](https://leetcode.com/problems/ransom-note/) | [383-ransom-note.ts](../solutions/01-arrays-hashing/383-ransom-note.ts) | Easy | | |
+| Ngày 6 | [ ] | 347 | [Top K Frequent Elements](https://leetcode.com/problems/top-k-frequent-elements/) | [347-top-k-frequent-elements.ts](../solutions/01-arrays-hashing/347-top-k-frequent-elements.ts) | Medium | | |
+| Ngày 6 | [ ] | 205 | [Isomorphic Strings](https://leetcode.com/problems/isomorphic-strings/) | [205-isomorphic-strings.ts](../solutions/01-arrays-hashing/205-isomorphic-strings.ts) | Easy | | |
+| Ngày 7 | [ ] | 238 | [Product of Array Except Self](https://leetcode.com/problems/product-of-array-except-self/) | [238-product-of-array-except-self.ts](../solutions/01-arrays-hashing/238-product-of-array-except-self.ts) | Medium | | |
+| Ngày 7 | [ ] | 290 | [Word Pattern](https://leetcode.com/problems/word-pattern/) | [290-word-pattern.ts](../solutions/01-arrays-hashing/290-word-pattern.ts) | Easy | | |
+| Ngày 8 | [ ] | 36 | [Valid Sudoku](https://leetcode.com/problems/valid-sudoku/) | [36-valid-sudoku.ts](../solutions/01-arrays-hashing/36-valid-sudoku.ts) | Medium | | |
+| Ngày 8 | [ ] | 454 | [4Sum II](https://leetcode.com/problems/4sum-ii/) | [454-4sum-ii.ts](../solutions/01-arrays-hashing/454-4sum-ii.ts) | Medium | | |
+| Ngày 9 | [ ] | 128 | [Longest Consecutive Sequence](https://leetcode.com/problems/longest-consecutive-sequence/) | [128-longest-consecutive-sequence.ts](../solutions/01-arrays-hashing/128-longest-consecutive-sequence.ts) | Medium | | |
+| Ngày 9 | [ ] | 525 | [Contiguous Array](https://leetcode.com/problems/contiguous-array/) | [525-contiguous-array.ts](../solutions/01-arrays-hashing/525-contiguous-array.ts) | Medium | | |
+| Ngày 10 | [ ] | 271 | [Encode and Decode Strings](https://leetcode.com/problems/encode-and-decode-strings/) | [271-encode-and-decode-strings.ts](../solutions/01-arrays-hashing/271-encode-and-decode-strings.ts) | Medium | | |
+| Ngày 10 | [ ] | 189 | [Rotate Array](https://leetcode.com/problems/rotate-array/) | [189-rotate-array.ts](../solutions/01-arrays-hashing/189-rotate-array.ts) | Medium | | |
+| Ngày 11 | [ ] | 560 | [Subarray Sum Equals K](https://leetcode.com/problems/subarray-sum-equals-k/) | [560-subarray-sum-equals-k.ts](../solutions/01-arrays-hashing/560-subarray-sum-equals-k.ts) | Medium | | |
+| Ngày 11 | [ ] | 48 | [Rotate Image](https://leetcode.com/problems/rotate-image/) | [48-rotate-image.ts](../solutions/01-arrays-hashing/48-rotate-image.ts) | Medium | | |
+| Ngày 12 | [ ] | 73 | [Set Matrix Zeroes](https://leetcode.com/problems/set-matrix-zeroes/) | [73-set-matrix-zeroes.ts](../solutions/01-arrays-hashing/73-set-matrix-zeroes.ts) | Medium | | |
+| Ngày 12 | [ ] | 54 | [Spiral Matrix](https://leetcode.com/problems/spiral-matrix/) | [54-spiral-matrix.ts](../solutions/01-arrays-hashing/54-spiral-matrix.ts) | Medium | | |
+| Ngày 13 | [ ] | 41 | [First Missing Positive](https://leetcode.com/problems/first-missing-positive/) | [41-first-missing-positive.ts](../solutions/01-arrays-hashing/41-first-missing-positive.ts) | Hard | | |
+| Ngày 13 | [ ] | 974 | [Subarray Sums Divisible by K](https://leetcode.com/problems/subarray-sums-divisible-by-k/) | [974-subarray-sums-divisible-by-k.ts](../solutions/01-arrays-hashing/974-subarray-sums-divisible-by-k.ts) | Medium | | |
 
 ## Ngày 14 - Ôn tập & mock
 - [ ] Làm lại các bài không tự giải được (đánh dấu ở bảng trên)

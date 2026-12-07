@@ -26,8 +26,14 @@ import { check, report } from "../ds/test-utils";
 
 // ===== LỜI GIẢI (khi nộp LeetCode chỉ cần copy phần hàm bên dưới) =====
 function groupAnagrams(strs: string[]): string[][] {
-  // TODO
-  throw new Error("TODO");
+  const map = new Map<string,string[]>();
+
+  for (let i = 0; i<strs.length; i++) {
+    const key = strs[i].split("").sort().join("");
+    if (!map.has(key)) map.set(key, []);
+    map.get(key)?.push(strs[i]);
+  }
+  return Array.from(map.values());
 }
 
 // ===== TEST (chạy: npx tsx solutions/01-arrays-hashing/49-group-anagrams.ts) =====
