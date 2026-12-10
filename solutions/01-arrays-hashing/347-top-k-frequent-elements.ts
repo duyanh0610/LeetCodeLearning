@@ -27,8 +27,41 @@ import { check, report } from "../ds/test-utils";
 
 // ===== LỜI GIẢI (khi nộp LeetCode chỉ cần copy phần hàm bên dưới) =====
 function topKFrequent(nums: number[], k: number): number[] {
-  // TODO
-  throw new Error("TODO");
+  const map = new Map<number,number>();
+
+  for (let i = 0; i< nums.length; i++) {
+    map.set(nums[i], (map.get(nums[i]) ?? 0) + 1);
+  }
+  const sortedArray = Array.from(map.entries()).sort((a,b) => b[1] - a[1]);
+
+  return sortedArray.map(a => a[0]).slice(0,k); 
+}
+
+function topKFrequent2(nums: number[], k: number): number[] {
+  const map = new Map<number,number>();
+
+  for (let i = 0; i< nums.length; i++) {
+    map.set(nums[i], (map.get(nums[i]) ?? 0) + 1);
+  }
+  const n = nums.length;
+
+  // Bước 2: n + 1 ô, ô c chứa các số xuất hiện đúng c lần (mỗi ô là một mảng riêng)
+  const buckets: number[][] = Array.from({ length: n + 1 }, () => []);
+
+  // Bước 3: bỏ từng số vào ô tương ứng với số lần của nó
+  for (const [num, freq] of map) {
+    buckets[freq].push(num);
+  }
+  const results: number[] =  [];
+  for (let i = n; i > 0; i--) {
+    for (const num of buckets[i]) {
+      results.push(num);
+
+    }   
+    if (results.length === k) return results;
+  }
+
+  return results;
 }
 
 // ===== TEST (chạy: npx tsx solutions/01-arrays-hashing/347-top-k-frequent-elements.ts) =====

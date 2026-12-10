@@ -34,7 +34,7 @@ function canConstruct(ransomNote: string, magazine: string): boolean {
 
     if (count === 0) return false;
 
-    map.set(c, countcommit code  - 1)
+    map.set(c, count - 1)
   }
   return true;
 }
