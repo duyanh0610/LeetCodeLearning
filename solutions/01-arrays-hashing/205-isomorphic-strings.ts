@@ -27,8 +27,41 @@ import { check, report } from "../ds/test-utils";
 
 // ===== LỜI GIẢI (khi nộp LeetCode chỉ cần copy phần hàm bên dưới) =====
 function isIsomorphic(s: string, t: string): boolean {
-  // TODO
-  throw new Error("TODO");
+  const mapS = new Map<string, number>();
+  const mapT = new Map<string, number>();
+
+  if (s.length !== t.length) return false;
+  for (let i = 0; i <s.length; i++) {
+    if (!mapS.has(s[i])) mapS.set(s[i], i);
+    if (!mapT.has(t[i])) mapT.set(t[i], i);
+
+    if (mapS.get(s[i]) !== mapT.get(t[i])) {
+      return false;
+    }
+  }
+  return true;
+}
+
+// Cách 2: ánh xạ ký tự -> ký tự, kiểm tra cả hai chiều - Time O(n), Space O(k)
+function isIsomorphic2(s: string, t: string): boolean {
+  if (s.length !== t.length) return false;
+
+  const sToT = new Map<string, string>(); // s[i] -> t[i]
+  const tToS = new Map<string, string>(); // t[i] -> s[i] (chiều ngược, chặn 2 ký tự cùng ánh xạ về 1)
+
+  for (let i = 0; i < s.length; i++) {
+    const a = s[i];
+    const b = t[i];
+
+    // Đã có ánh xạ cho a nhưng khác b -> a bị đổi thành 2 ký tự khác nhau
+    if (sToT.has(a) && sToT.get(a) !== b) return false;
+    // Đã có ánh xạ ngược cho b nhưng khác a -> 2 ký tự khác nhau cùng đổi thành b
+    if (tToS.has(b) && tToS.get(b) !== a) return false;
+
+    sToT.set(a, b);
+    tToS.set(b, a);
+  }
+  return true;
 }
 
 // ===== TEST (chạy: npx tsx solutions/01-arrays-hashing/205-isomorphic-strings.ts) =====
