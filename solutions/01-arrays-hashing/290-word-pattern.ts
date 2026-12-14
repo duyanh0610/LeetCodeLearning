@@ -27,8 +27,21 @@ import { check, report } from "../ds/test-utils";
 
 // ===== LỜI GIẢI (khi nộp LeetCode chỉ cần copy phần hàm bên dưới) =====
 function wordPattern(pattern: string, s: string): boolean {
-  // TODO
-  throw new Error("TODO");
+  const words = s.split(" ");
+
+  if (pattern.length !== words.length) return false;
+
+  const mapChar = new Map<string,number>();
+  const mapWord = new Map<string, number>();
+
+  for (let i = 0; i < pattern.length; i++) {
+    if (!mapChar.has(pattern.charAt(i))) mapChar.set(pattern.charAt(i), i);
+    if (!mapWord.has(words[i])) mapWord.set(words[i], i);
+
+    if (mapChar.get(pattern.charAt(i)) !== mapWord.get(words[i])) return false;
+
+  }
+  return true;
 }
 
 // ===== TEST (chạy: npx tsx solutions/01-arrays-hashing/290-word-pattern.ts) =====
