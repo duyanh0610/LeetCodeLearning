@@ -25,8 +25,24 @@ import { check, report } from "../ds/test-utils";
 
 // ===== LỜI GIẢI (khi nộp LeetCode chỉ cần copy phần hàm bên dưới) =====
 function fourSumCount(nums1: number[], nums2: number[], nums3: number[], nums4: number[]): number {
-  // TODO
-  throw new Error("TODO");
+  const map = new Map<number, number>();
+  let count = 0; 
+  const n = nums1.length;
+  for (let i = 0; i < n; i++) {
+    for (let x = 0; x < n; x++) {
+      const sum = nums1[i] + nums2[x]
+      map.set(sum, (map.get(sum) ?? 0) + 1);
+    }
+  }
+
+  for (let i = 0; i < n; i++) {
+    for (let x = 0; x < n; x++) {
+      const sum = nums3[i] + nums4[x]
+
+      count += map.get(-sum) ?? 0; 
+    }
+  }
+  return count;
 }
 
 // ===== TEST (chạy: npx tsx solutions/01-arrays-hashing/454-4sum-ii.ts) =====
