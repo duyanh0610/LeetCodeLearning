@@ -24,8 +24,20 @@ import { check, report } from "../ds/test-utils";
 
 // ===== LỜI GIẢI (khi nộp LeetCode chỉ cần copy phần hàm bên dưới) =====
 function longestConsecutive(nums: number[]): number {
-  // TODO
-  throw new Error("TODO");
+  const set = new Set(nums);
+  let best = 0;
+  for (const num of set) {
+    if (!set.has(num-1)) {
+      let cur = num;
+      let length = 1;
+      while (set.has(cur+1)) {    
+        length +=1;
+        cur +=1;
+      }
+      best = Math.max(best,length);
+    }
+  }
+  return best
 }
 
 // ===== TEST (chạy: npx tsx solutions/01-arrays-hashing/128-longest-consecutive-sequence.ts) =====
